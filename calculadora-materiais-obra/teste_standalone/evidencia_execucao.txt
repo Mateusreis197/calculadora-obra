@@ -1,0 +1,18 @@
+=========================================================
+ PLANO DE TESTE - CALCULADORA DE MATERIAIS PARA OBRA
+ Execucao: 2026-07-01T00:23:58.339150011
+=========================================================
+[PASSOU] CT01 - Área de parede (112 m²) -> obtido=112.00 esperado=112.00
+[PASSOU] CT01 - Qtd. tijolos (2800 un) -> obtido=2800.00 esperado=2800.00
+[PASSOU] CT01 - Qtd. cimento (33,6 sacos) -> obtido=33.60 esperado=33.60
+[PASSOU] CT01 - Qtd. ferro (640 kg) -> obtido=640.00 esperado=640.00
+   >> Custo materiais: R$ 12258.40 | Valor final (margem 20%): R$ 14710.08
+[PASSOU] CT02 - Área de parede (201,6 m²) -> obtido=201.60 esperado=201.60
+[PASSOU] CT02 - Qtd. tijolos (5040 un) -> obtido=5040.00 esperado=5040.00
+[PASSOU] CT02 - Qtd. ferro (1200 kg) -> obtido=1200.00 esperado=1200.00
+[PASSOU] CT03 - Área construída igual a 0 deve ser inválida -> obtido=true esperado=true
+[PASSOU] CT04 - Números de orçamento gerados são diferentes -> obtido=true esperado=true
+   >> Exemplos gerados: ORC-2026-902838EB / ORC-2026-84F1D619
+---------------------------------------------------------
+RESULTADO FINAL: 9/9 casos de teste com SUCESSO
+=========================================================

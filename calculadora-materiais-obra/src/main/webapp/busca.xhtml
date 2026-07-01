@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Buscar Orçamento</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; }
+        .card { max-width: 780px; margin: 0 auto; background: #fff; padding: 28px 34px; border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { color: #2b3a4a; font-size: 22px; margin-bottom: 20px; }
+        .blocoBusca { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-end; flex-wrap: wrap; }
+        .campo { flex: 1; min-width: 220px; }
+        label { display: block; font-weight: 600; margin-bottom: 4px; color: #33414f; font-size: 13px; }
+        input { width: 100%; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 6px; box-sizing: border-box; }
+        .botao { background: #2f6fed; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 22px; }
+        th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e6eaf0; font-size: 14px; }
+        th { color: #6b7684; font-size: 12px; text-transform: uppercase; }
+        .voltar { display: inline-block; margin-top: 22px; color: #2f6fed; text-decoration: none; }
+    </style>
+</h:head>
+<h:body>
+    <div class="card">
+        <h1>Buscar Orçamento</h1>
+
+        <h:form id="formBuscaNumero">
+            <div class="blocoBusca">
+                <div class="campo">
+                    <label for="numero">Número do orçamento</label>
+                    <h:inputText id="numero" value="#{buscaOrcamentoBean.numeroOrcamento}" />
+                </div>
+                <h:commandButton value="Buscar por número" action="#{buscaOrcamentoBean.buscarPorNumero}" styleClass="botao" />
+            </div>
+        </h:form>
+
+        <h:form id="formBuscaNome">
+            <div class="blocoBusca">
+                <div class="campo">
+                    <label for="nome">Nome do usuário</label>
+                    <h:inputText id="nome" value="#{buscaOrcamentoBean.nomeUsuario}" />
+                </div>
+                <h:commandButton value="Buscar por nome" action="#{buscaOrcamentoBean.buscarPorNome}" styleClass="botao" />
+            </div>
+        </h:form>
+
+        <h:panelGroup rendered="#{buscaOrcamentoBean.pesquisado and empty buscaOrcamentoBean.resultados}">
+            <p>Nenhum orçamento encontrado.</p>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not empty buscaOrcamentoBean.resultados}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Usuário</th>
+                    <th>Data</th>
+                    <th>Valor final (R$)</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <h:dataTable value="#{buscaOrcamentoBean.resultados}" var="orc">
+                    <h:column><f:facet name="header">Número</f:facet>#{orc.numeroOrcamento}</h:column>
+                    <h:column><f:facet name="header">Usuário</f:facet>#{orc.nomeUsuario}</h:column>
+                    <h:column><f:facet name="header">Data</f:facet>#{orc.dataCriacao}</h:column>
+                    <h:column><f:facet name="header">Valor final</f:facet>#{orc.valorFinal}</h:column>
+                    <h:column>
+                        <h:link outcome="resultado" value="Ver detalhes">
+                            <f:param name="numero" value="#{orc.numeroOrcamento}" />
+                        </h:link>
+                    </h:column>
+                </h:dataTable>
+                </tbody>
+            </table>
+        </h:panelGroup>
+
+        <h:link outcome="index" value="← Novo orçamento" styleClass="voltar" />
+    </div>
+</h:body>
+</html>

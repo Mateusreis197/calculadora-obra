@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Calculadora de Materiais para Obra Residencial</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; }
+        .card { max-width: 720px; margin: 0 auto; background: #fff; padding: 28px 34px; border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { color: #2b3a4a; font-size: 22px; margin-bottom: 4px; }
+        .subtitulo { color: #6b7684; margin-bottom: 24px; font-size: 14px; }
+        .campo { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 4px; color: #33414f; font-size: 13px; }
+        input, select { width: 100%; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 6px;
+                        box-sizing: border-box; font-size: 14px; }
+        .linha { display: flex; gap: 16px; }
+        .linha > .campo { flex: 1; }
+        .botao { background: #2f6fed; color: #fff; border: none; padding: 10px 22px; border-radius: 6px;
+                 font-size: 14px; cursor: pointer; margin-top: 10px; }
+        .botao:hover { background: #1e56c9; }
+        .msg-erro { color: #c0392b; background: #fdecea; padding: 10px; border-radius: 6px; margin-bottom: 16px; }
+        .nav { text-align: right; margin-bottom: 10px; }
+        .nav a { color: #2f6fed; text-decoration: none; font-size: 13px; }
+    </style>
+</h:head>
+<h:body>
+    <div class="card">
+        <div class="nav"><h:link outcome="busca" value="Buscar orçamento existente →" /></div>
+        <h1>Calculadora de Materiais para Obra Residencial</h1>
+        <p class="subtitulo">Informe os dados da planta da sua casa para calcularmos o consumo estimado de materiais e o orçamento.</p>
+
+        <h:messages globalOnly="true" styleClass="msg-erro" layout="table" />
+
+        <h:form id="formOrcamento">
+            <div class="campo">
+                <label for="nome">Nome do solicitante</label>
+                <h:inputText id="nome" value="#{orcamentoBean.nomeUsuario}" required="true"
+                             requiredMessage="Informe o nome do solicitante." />
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label for="area">Área construída (m²)</label>
+                    <h:inputText id="area" value="#{orcamentoBean.areaConstruidaM2}" required="true" />
+                </div>
+                <div class="campo">
+                    <label for="perimetro">Perímetro das paredes (m)</label>
+                    <h:inputText id="perimetro" value="#{orcamentoBean.perimetroM}" required="true" />
+                </div>
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label for="altura">Altura do pé-direito (m)</label>
+                    <h:inputText id="altura" value="#{orcamentoBean.alturaParedeM}" required="true" />
+                </div>
+                <div class="campo">
+                    <label for="pavimentos">Número de pavimentos</label>
+                    <h:inputText id="pavimentos" value="#{orcamentoBean.numeroPavimentos}" required="true" />
+                </div>
+            </div>
+
+            <div class="linha">
+                <div class="campo">
+                    <label for="comodos">Número de cômodos</label>
+                    <h:inputText id="comodos" value="#{orcamentoBean.numeroComodos}" required="true" />
+                </div>
+                <div class="campo">
+                    <label for="fundacao">Tipo de fundação</label>
+                    <h:selectOneMenu id="fundacao" value="#{orcamentoBean.tipoFundacao}">
+                        <f:selectItems value="#{orcamentoBean.tiposFundacaoDisponiveis}" />
+                    </h:selectOneMenu>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="margem">Margem de lucro desejada (%)</label>
+                <h:inputText id="margem" value="#{orcamentoBean.margemLucroPercentual}" required="true" />
+            </div>
+
+            <h:commandButton value="Calcular Orçamento" action="#{orcamentoBean.calcular}" styleClass="botao" />
+        </h:form>
+    </div>
+</h:body>
+</html>

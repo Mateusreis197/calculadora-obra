@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<f:metadata>
+    <f:viewParam name="numero" value="#{resultadoBean.numero}" />
+    <f:viewAction action="#{resultadoBean.carregar}" />
+</f:metadata>
+<h:head>
+    <title>Resultado do Orçamento</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; }
+        .card { max-width: 780px; margin: 0 auto; background: #fff; padding: 28px 34px; border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { color: #2b3a4a; font-size: 22px; }
+        .numero { color: #2f6fed; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e6eaf0; font-size: 14px; }
+        th { color: #6b7684; font-size: 12px; text-transform: uppercase; }
+        .total { font-size: 18px; font-weight: bold; color: #2b3a4a; margin-top: 20px; text-align: right; }
+        .voltar { display: inline-block; margin-top: 22px; color: #2f6fed; text-decoration: none; }
+    </style>
+</h:head>
+<h:body>
+    <div class="card">
+        <h:panelGroup rendered="#{resultadoBean.orcamento == null}">
+            <h1>Orçamento não encontrado</h1>
+            <p>Não localizamos o orçamento informado.</p>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{resultadoBean.orcamento != null}">
+            <h1>Orçamento <span class="numero">#{resultadoBean.orcamento.numeroOrcamento}</span></h1>
+            <p>Solicitante: <strong>#{resultadoBean.orcamento.nomeUsuario}</strong></p>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Quantidade</th>
+                    <th>Unidade</th>
+                    <th>Valor unitário (R$)</th>
+                    <th>Valor total (R$)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <h:dataTable value="#{resultadoBean.orcamento.itens}" var="item">
+                    <h:column><f:facet name="header">Material</f:facet>#{item.nomeMaterial}</h:column>
+                    <h:column><f:facet name="header">Quantidade</f:facet>#{item.quantidade}</h:column>
+                    <h:column><f:facet name="header">Unidade</f:facet>#{item.unidadeMedida}</h:column>
+                    <h:column><f:facet name="header">Valor unitário</f:facet>#{item.valorUnitario}</h:column>
+                    <h:column><f:facet name="header">Valor total</f:facet>#{item.valorTotal}</h:column>
+                </h:dataTable>
+                </tbody>
+            </table>
+
+            <p class="total">
+                Custo dos materiais: R$ #{resultadoBean.orcamento.custoMateriais} <br/>
+                Margem de lucro: #{resultadoBean.orcamento.margemLucroPercentual}% <br/>
+                Valor final do orçamento: R$ #{resultadoBean.orcamento.valorFinal}
+            </p>
+        </h:panelGroup>
+
+        <h:link outcome="index" value="← Novo orçamento" styleClass="voltar" />
+    </div>
+</h:body>
+</html>
